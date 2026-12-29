@@ -1,0 +1,37 @@
+{
+  "eos_id": "eos12x7",
+  "slug": "spacial-score-complexity",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "status": "no_training_set",
+  "caveat": "Nothing was trained: both outputs are a published formula computed by RDKit from the 2D structure. The values of its terms were set by the authors, not fitted to data.",
+  "licence_note": "No data is stored, so no licence is recorded.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "endpoints": [
+    {
+      "name": "sps_score",
+      "status": "no_training_set",
+      "reason_code": "formula",
+      "reason": "Spacial score (SPS): the sum over heavy atoms of h x s x r x n^2, where h is the hybridisation term (sp 1, sp2 2, sp3 3, other 4), s is 2 for stereogenic atoms and otherwise 1, r is 2 for atoms in a non-aromatic ring and otherwise 1, and n is the number of heavy-atom neighbours.",
+      "evidence": "The Hub code calls SPS of RDKit 2025.9.3 with normalize=False (https://github.com/ersilia-os/eos12x7/blob/1c789fdace654c6ba80d45e0b0cfed44a43516ce/model/framework/code/main.py), and that function holds only the fixed terms (https://github.com/rdkit/rdkit/blob/fd677c59b21ffbf50157752102216660324ac1f1/rdkit/Chem/SpacialScore.py), as in the authors' script (https://github.com/frog2000/Spacial-Score/blob/e7cc6bb745b05988300ae37b5fc156c466fc54d9/spacial_score.py) and in equation 3 of the paper (doi 10.1021/acs.jmedchem.3c00689). The model folder has no checkpoints.",
+      "confidence": "high",
+      "note": "The compound sets in the paper (DrugBank, Enamine, natural products from ChEMBL, dark chemical matter, and ChEMBL 30 activities) were used to analyse the finished score, not to set its terms."
+    },
+    {
+      "name": "nsps_score",
+      "status": "no_training_set",
+      "reason_code": "formula",
+      "reason": "Normalised spacial score (nSPS): the SPS divided by the number of heavy atoms of the molecule.",
+      "evidence": "The Hub code calls the same RDKit function with normalize=True (https://github.com/ersilia-os/eos12x7/blob/1c789fdace654c6ba80d45e0b0cfed44a43516ce/model/framework/code/main.py); equation 4 of the paper (doi 10.1021/acs.jmedchem.3c00689).",
+      "confidence": "high"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
